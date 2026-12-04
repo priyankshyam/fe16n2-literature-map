@@ -22,12 +22,14 @@ test('Review Focus 1: commas, doubled quotes and line breaks inside quoted cells
   assert.equal(m.rows.length, 2);
   assert.equal(m.rows[0].notes, 'first line\nsecond line');
   assert.equal(m.rows[1].id, 's2');
+  assert.deepEqual(m.lines, [2, 4], 'a row after a two-line cell starts on line 4');
 });
 
 test('Review Focus 2: Excel-style file (BOM, CRLF, trailing empty line) parses identically', () => {
   const clean = 'authors,title\n"Smith, J.; Lee, K.","A ""quoted"" title"\n';
   const excel = '﻿' + clean.replace(/\n/g, '\r\n') + '\r\n';
   assert.deepEqual(parsed(excel), parsed(clean));
+  assert.deepEqual(parsed(excel).lines, [2]);
 });
 
 test('Review Focus 2: non-ASCII text survives unchanged', () => {
@@ -93,7 +95,8 @@ test('round trip: parseCsv(toCsv(h, rows)) returns the input', () => {
   const text = toCsv(header, rows);
   assert.ok(!text.startsWith('﻿'));
   assert.ok(!text.includes('\r'));
-  assert.deepEqual(parsed(text), { header, rows });
+  const back = parsed(text);
+  assert.deepEqual({ header: back.header, rows: back.rows }, { header, rows });
 });
 
 test('toCsv quotes only cells that need it', () => {

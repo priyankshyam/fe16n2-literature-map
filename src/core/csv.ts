@@ -7,7 +7,8 @@
  */
 import { type Result, ok, fail } from './result.ts';
 
-export type CsvTable = { header: string[]; rows: Record<string, string>[] };
+/** `lines[i]` is the line in the file where `rows[i]` starts (for error messages). */
+export type CsvTable = { header: string[]; rows: Record<string, string>[]; lines: number[] };
 
 type RawRecord = { cells: string[]; line: number };
 
@@ -83,6 +84,7 @@ export function parseCsv(text: string): Result<CsvTable> {
   }
 
   const rows: Record<string, string>[] = [];
+  const lines: number[] = [];
   for (const rec of body) {
     if (rec.cells.length !== header.length) {
       return fail(`Line ${rec.line}: expected ${header.length} cells, found ${rec.cells.length}.`);
@@ -90,8 +92,9 @@ export function parseCsv(text: string): Result<CsvTable> {
     const row: Record<string, string> = {};
     header.forEach((name, k) => (row[name] = rec.cells[k]));
     rows.push(row);
+    lines.push(rec.line);
   }
-  return ok({ header, rows });
+  return ok({ header, rows, lines });
 }
 
 function quote(cell: string): string {
