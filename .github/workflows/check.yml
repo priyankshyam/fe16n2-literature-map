@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install -g typescript@7.0.2
-      - run: npm test
+      # Data check first: a contributor's data mistakes show up here in plain words.
       - run: npm run validate
+      - run: npm test
       - run: npm run typecheck
