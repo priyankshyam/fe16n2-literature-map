@@ -1,0 +1,10 @@
+{
+  "name": "fe16n2-literature-map",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -p . --noEmit",
+    "build": "node scripts/build.mjs"
+  }
+}

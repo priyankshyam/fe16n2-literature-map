@@ -1,0 +1,7 @@
+dist/
+node_modules/
+*.log
+# Design and plan are kept in the owner's Claude project, not in this repository.
+docs/superpowers/
+# Local working files of the build assistant.
+.superpowers/

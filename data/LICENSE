@@ -1,0 +1,12 @@
+The dataset in this folder (the CSV and JSON files) is licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Priyank Shyam and contributors.
+
+The values in the dataset are facts reported in the cited publications; each
+row names its source and the page, table or figure it came from. Cite this
+dataset and the original publications when you use the data.
+
+The code of the app (everything outside this folder) is under the MIT licence;
+see LICENSE in the repository root.
