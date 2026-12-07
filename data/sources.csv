@@ -1,1 +1,4 @@
 source_id,source_type,identifier,authors,title,venue,year,volume,pages,version_read
+jack1951,doi,10.1098/rspa.1951.0155,"Jack, K. H.",The occurrence and the crystal structure of α''-iron nitride; a new type of interstitial alloy formed during the tempering of nitrogen-martensite,Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences,1951,208,216-224,published
+ciaaw2024,standard,https://www.ciaaw.org/abridged-atomic-weights.htm,CIAAW,Abridged Standard Atomic Weights 2024,IUPAC Commission on Isotopic Abundances and Atomic Weights,2024,,,published
+codata2022,standard,https://www.physics.nist.gov/cuu/pdf/wall_2022.pdf,NIST,CODATA Recommended Values of the Fundamental Physical Constants: 2022,NIST Special Publication 961 (May 2024),2024,,,published

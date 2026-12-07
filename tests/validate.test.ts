@@ -166,3 +166,13 @@ test('fixture sanity: toFiles output parses back', () => {
   const r = parseCsv(toFiles(validRows()).measurements);
   assert.ok(r.ok);
 });
+
+test('a standard (standards-body table) is identified by an https URL', () => {
+  const r = validRows();
+  r.sources.push(row('sources', { source_id: 'std1', source_type: 'standard', identifier: 'https://www.ciaaw.org/abridged-atomic-weights.htm', authors: 'CIAAW', title: 'T', venue: 'CIAAW', year: '2024', version_read: 'published' }));
+  assert.deepEqual(validateData(toFiles(r)), []);
+  r.sources[3].identifier = 'www.ciaaw.org';
+  const issues = validateData(toFiles(r));
+  assert.equal(issues.length, 1);
+  assert.match(issues[0].message, /URL/);
+});

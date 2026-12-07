@@ -27,7 +27,7 @@ Cells in these columns must use one of the listed values exactly (case and spaci
 
 | List | Values | Used in |
 |---|---|---|
-| Source type | `doi`, `patent` | `sources.source_type` |
+| Source type | `doi`, `patent`, `standard` (a standards body's published table, such as CIAAW atomic weights or CODATA constants) | `sources.source_type` |
 | Version read | `published`, `accepted manuscript`, `repository copy`, `preprint` | `sources.version_read` |
 | Category | `experimental`, `computational`, `patent` | `samples.category` |
 | Sample form | `thin film`, `nanoparticles`, `powder` (micron-sized or crushed), `foil`, `bulk` (including wires), `computed`, `other` | `samples.sample_form` |
@@ -68,7 +68,7 @@ The app never plots measured, extrapolated and computed values as the same kind 
 
 The app converts values for display only. Within one unit system (for example kOe to kA/m, MGOe to kJ/m³) it uses exact definitions. Converting **between mass-based and volume-based magnetisation** (emu/g to T, kA/m or emu/cm³) needs a density, and converting to **μB per Fe** needs atomic masses. The rule (owner's decision):
 
-- `extrapolated` and `computed` values are converted with the cited α″ density and atomic masses in `constants.csv`;
+- `extrapolated` and `computed` values are converted with the α″ density, which the app computes from the cited lattice parameters and atomic masses in `constants.csv` (ρ = M / (N_A · a² · c));
 - `measured` values are converted only if the paper reports its own sample density, entered in `sample_density`, `sample_density_unit` and `sample_density_location`;
 - otherwise the value is not converted; charts show it in a side strip in its original unit, with a count;
 - if a constant is missing, the converted value is shown as unavailable, never guessed.
@@ -82,8 +82,8 @@ One row per paper or patent. Filled from the Crossref record (for DOIs) or the p
 | Column | Required | Meaning and format | Example |
 |---|---|---|---|
 | `source_id` | yes | Stable, unique slug: first author's family name (ASCII) + year, plus a letter if needed | `sugita1991` |
-| `source_type` | yes | Fixed list: `doi` or `patent` | `doi` |
-| `identifier` | yes | The DOI (`10.xxxx/...`, without `https://doi.org/`) or the patent number | `10.1063/1.350067` |
+| `source_type` | yes | Fixed list: `doi`, `patent` or `standard` | `doi` |
+| `identifier` | yes | The DOI (`10.xxxx/...`, without `https://doi.org/`), the patent number, or for a `standard` the https:// address of its table | `10.1063/1.350067` |
 | `authors` | yes | Family name, initials; separated by `; ` | `Sugita, Y.; Mitsuoka, K.` |
 | `title` | yes | Title as in the record | |
 | `venue` | yes | Journal, or patent office | `Journal of Applied Physics` |
@@ -159,7 +159,7 @@ Constants the app needs for conversions, each with its source.
 
 | Column | Required | Meaning and format | Example |
 |---|---|---|---|
-| `name` | yes | Fixed names used by the app: `alpha2_density`, `atomic_mass_Fe`, `atomic_mass_N`, `avogadro`, `bohr_magneton` | `atomic_mass_N` |
+| `name` | yes | Fixed names used by the app: `alpha2_lattice_a`, `alpha2_lattice_c` (in `Å`), `atomic_mass_Fe`, `atomic_mass_N` (in `g/mol`), `avogadro` (in `1/mol`), `bohr_magneton` (in `J/T`). The app computes the α″ density from these (one Fe16N2 per cell) and shows the working; a constant in another unit is ignored | `atomic_mass_N` |
 | `applies_to` | yes | What the value describes | `nitrogen, standard atomic weight` |
 | `value` | yes | Number | |
 | `unit` | yes | Unit | `g/mol` |

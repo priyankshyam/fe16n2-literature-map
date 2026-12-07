@@ -1,1 +1,7 @@
 name,applies_to,value,unit,source_id,location,notes
+alpha2_lattice_a,"α″-Fe16N2 lattice parameter a (ideal Fe16N2, space group I4/mmm)",5.72,Å,jack1951,p. 216 (abstract),Read from the page image; the text layer of the scan is unreliable. The abstract notes that up to half of the N sites may be vacant.
+alpha2_lattice_c,"α″-Fe16N2 lattice parameter c (ideal Fe16N2, space group I4/mmm)",6.29,Å,jack1951,p. 216 (abstract),Read from the page image; the text layer of the scan is unreliable.
+atomic_mass_Fe,"iron, abridged standard atomic weight",55.845,g/mol,ciaaw2024,"table, entry Fe",± 0.002
+atomic_mass_N,"nitrogen, abridged standard atomic weight",14.007,g/mol,ciaaw2024,"table, entry N","± 0.001; footnote m: commercially available material may have a modified isotopic composition"
+avogadro,Avogadro constant,6.02214076e23,1/mol,codata2022,"table, Avogadro constant",exact
+bohr_magneton,Bohr magneton,9.2740100657e-24,J/T,codata2022,"table, Bohr magneton",standard uncertainty 0.0000000029e-24 J/T

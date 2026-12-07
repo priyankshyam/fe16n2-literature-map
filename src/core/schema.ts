@@ -4,7 +4,8 @@
  * Every cell is stored as text; numbers are parsed later (src/core/dataset.ts).
  */
 
-export const SOURCE_TYPES = ['doi', 'patent'] as const;
+/** 'standard' is a standards body's published table (CIAAW, CODATA via NIST), identified by its URL. */
+export const SOURCE_TYPES = ['doi', 'patent', 'standard'] as const;
 export const VERSIONS_READ = ['published', 'accepted manuscript', 'repository copy', 'preprint'] as const;
 export const CATEGORIES = ['experimental', 'computational', 'patent'] as const;
 /** 'nanoparticles' is kept apart from 'powder' (micron-sized or crushed); wires count as 'bulk'. */

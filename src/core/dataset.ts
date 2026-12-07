@@ -61,6 +61,7 @@ function rows<T>(text: string): T[] {
 
 function sourceUrl(type: string, identifier: string): string {
   if (type === 'doi') return `https://doi.org/${identifier}`;
+  if (type === 'standard') return identifier;
   const wo = /^WO\s?(\d{4})\/?(\d+)/.exec(identifier);
   if (type === 'patent' && wo) return `https://patentscope.wipo.int/search/en/detail.jsf?docId=WO${wo[1]}${wo[2]}`;
   return '';

@@ -137,6 +137,9 @@ export function validateData(files: DataFiles): Issue[] {
         if (r.source_type === 'patent' && !PATENT.some((p) => p.test(r.identifier))) {
           add(`"${r.identifier}" is not a patent number (e.g. WO 2015/193295 A1).`, 'identifier');
         }
+        if (r.source_type === 'standard' && !/^https:\/\/\S+$/.test(r.identifier)) {
+          add(`"${r.identifier}" is not a URL. A standard is identified by the https:// address of its table.`, 'identifier');
+        }
       }
 
       if (name === 'samples') {
