@@ -1,15 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsv, toCsv } from '../src/core/csv.ts';
+import { parseCsv } from '../src/core/csv.ts';
 import { validateData, type DataFiles, type Issue } from '../src/core/validate.ts';
 import { COLUMNS, type TableName } from '../src/core/schema.ts';
+import { row, toFiles, type Rows } from './fixtures/build.ts';
 
 // Each test changes one cell of this dataset and expects exactly one issue. Rows that other files
 // refer to (s1, t1, doe2099) are avoided when blanking IDs, so the test isolates one rule.
 // A small, fully valid dataset. Invented values for testing only, not real data.
-type Rows = Record<TableName, Record<string, string>[]>;
-const blank = (t: TableName) => Object.fromEntries(COLUMNS[t].map((c) => [c, ''])) as Record<string, string>;
-const row = (t: TableName, fill: Record<string, string>) => ({ ...blank(t), ...fill });
 
 function validRows(): Rows {
   return {
@@ -36,12 +34,6 @@ function validRows(): Rows {
       row('constants', { name: 'avogadro', applies_to: 'Avogadro constant', value: '6.02214076e23', unit: '1/mol', source_id: 'doe2099', location: 'p. 1' }),
     ],
   };
-}
-
-function toFiles(r: Rows): DataFiles {
-  const out = {} as DataFiles;
-  for (const t of Object.keys(COLUMNS) as TableName[]) out[t] = toCsv([...COLUMNS[t]], r[t]);
-  return out;
 }
 
 /** Change one cell (row index is 0-based; the row sits on line index + 2 of its file). */
